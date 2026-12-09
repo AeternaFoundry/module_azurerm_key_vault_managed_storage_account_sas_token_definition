@@ -7,5 +7,15 @@ resource "azurerm_key_vault_managed_storage_account_sas_token_definition" "key_v
   sas_type                   = each.value.sas_type
   validity_period            = each.value.validity_period
   tags                       = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
