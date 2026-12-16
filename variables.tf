@@ -52,7 +52,7 @@ EOT
         contains(["service", "account"], v.sas_type)
       )
     ])
-    error_message = "must be one of: service, account"
+    error_message = "must be one of: \"service\", \"account\""
   }
   validation {
     condition = alltrue([
